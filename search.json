@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Golf Analysis",
+    "section": "",
+    "text": "# 1. Load the necessary libraries\nlibrary(tidyverse)\n\n# 2. Load the data (Replace 'golf_data.csv' with your actual filename)\n# If you don't have a file yet, we can create a small sample table:\ngolf_data &lt;- tribble(\n  ~player,         ~drive_dist, ~putts_per_round, ~score,\n  \"Scottie Scheffler\", 310.5,       28.2,            68,\n  \"Rory McIlroy\",      320.2,       29.5,            69,\n  \"Xander Schauffele\", 305.8,       27.9,            67,\n  \"Ludvig Åberg\",      315.1,       28.8,            70\n)\n\n# 3. Quick Analysis: Calculate average drive distance\navg_drive &lt;- mean(golf_data$drive_dist)\nprint(paste(\"Average Drive Distance:\", avg_drive))\n\n[1] \"Average Drive Distance: 312.9\"\n\n# 4. A quick plot of Driving Distance vs Score\nggplot(golf_data, aes(x = drive_dist, y = score)) +\n  geom_point(size = 4, color = \"darkgreen\") +\n  geom_text(aes(label = player), vjust = -1) +\n  labs(\n    title = \"PGA Tour: Drive Distance vs. Score\",\n    x = \"Driving Distance (Yards)\",\n    y = \"Round Score\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nlibrary(DT)\n# Using the golf_data we created earlier\ndatatable(golf_data, \n          options = list(pageLength = 5),\n          caption = 'Interactive PGA Tour Leaderboard')\n\n\n\n\n          #| message: false\nlibrary(ggplot2)\nlibrary(gganimate)\n\n# Creating an animation of driving distance by player\nggplot(golf_data, aes(x = player, y = drive_dist, fill = player)) +\n  geom_col() +\n  transition_states(player, transition_length = 2, state_length = 1) +\n  enter_fade() + \n  exit_shrink() +\n  labs(title = \"Comparing Driving Distance: {closest_state}\",\n       y = \"Distance (Yards)\", x = \"\") +\n  theme_minimal() +\n  guides(fill = \"none\")\n\n\n\n\n\n\n\n# Assuming you have a 'strokes_gained' column\nggplot(golf_data, aes(x = reorder(player, drive_dist), y = drive_dist)) +\n  geom_segment(aes(xend = player, yend = 280), color = \"grey\") + # 280 is baseline\n  geom_point(size = 5, color = \"darkgreen\") +\n  coord_flip() +\n  theme_minimal() +\n  labs(title = \"Driving Distance vs. Tour Average (280y)\",\n       x = \"\", y = \"Yards\")"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "golfanalysis.html",
+    "href": "golfanalysis.html",
+    "title": "Golf Analysis",
+    "section": "",
+    "text": "# 1. Load the necessary libraries\nlibrary(tidyverse)\n\n# 2. Load the data (Replace 'golf_data.csv' with your actual filename)\n# If you don't have a file yet, we can create a small sample table:\ngolf_data &lt;- tribble(\n  ~player,         ~drive_dist, ~putts_per_round, ~score,\n  \"Scottie Scheffler\", 310.5,       28.2,            68,\n  \"Rory McIlroy\",      320.2,       29.5,            69,\n  \"Xander Schauffele\", 305.8,       27.9,            67,\n  \"Ludvig Åberg\",      315.1,       28.8,            70\n)\n\n# 3. Quick Analysis: Calculate average drive distance\navg_drive &lt;- mean(golf_data$drive_dist)\nprint(paste(\"Average Drive Distance:\", avg_drive))\n\n[1] \"Average Drive Distance: 312.9\"\n\n# 4. A quick plot of Driving Distance vs Score\nggplot(golf_data, aes(x = drive_dist, y = score)) +\n  geom_point(size = 4, color = \"darkgreen\") +\n  geom_text(aes(label = player), vjust = -1) +\n  labs(\n    title = \"PGA Tour: Drive Distance vs. Score\",\n    x = \"Driving Distance (Yards)\",\n    y = \"Round Score\"\n  ) +\n  theme_minimal()"
+  }
+]
